@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="大阪環状線・阪和線・関西空港線の駅情報と、JR西日本の列車位置・時刻表への案内。">
+  <title>駅・列車案内 | Rail Watch</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./railway-data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">列車案内へ移動</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="./index.html" aria-label="Rail Watch トップ">
+        <span class="brand-icon" aria-hidden="true">▥</span>
+        <span>Rail Watch</span>
+      </a>
+      <a class="official-top" href="https://www.train-guide.westjr.co.jp/" target="_blank" rel="noopener">JR西日本公式の走行位置 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-area"><span aria-hidden="true"></span> 近畿エリア</p>
+          <h1 id="title">駅・列車案内</h1>
+          <p class="hero-description">大阪環状線・阪和線・関西空港線の駅を検索。駅情報や運行状況をJR西日本の公式サイトで確認できます。</p>
+        </div>
+        <div class="hero-diagram" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </section>
+    <div class="wrap workspace">
+      <noscript><p class="card no-script">路線図と駅の検索を使うにはJavaScriptを有効にしてください。</p></noscript>
+      <section class="route-selection" aria-labelledby="route-heading">
+        <h2 id="route-heading">路線を選ぶ</h2>
+        <div id="route-options" class="route-options" role="group" aria-labelledby="route-heading"></div>
+      </section>
+      <div class="dashboard">
+        <section class="card route-card" aria-labelledby="map-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="map-heading">路線図</h2>
+              <p id="route-scope"></p>
+            </div>
+          </div>
+          <div id="route-segments" class="route-segments" role="group" aria-label="阪和線の表示区間" hidden></div>
+          <form id="station-search" class="search">
+            <label class="sr-only" for="station-query">掲載路線の駅を検索</label>
+            <input id="station-query" type="search" placeholder="駅名・よみがなで検索" autocomplete="off" aria-controls="search-results">
+            <button type="submit">検索</button>
+          </form>
+          <div id="search-results" class="search-results" hidden></div>
+          <ol id="route-map" class="route-map" aria-label="駅の一覧"></ol>
+        </section>
+        <section id="details" class="card details" aria-labelledby="detail-heading"></section>
+      </div>
+      <footer class="footer">
+        <p>Rail Watch <span>非公式の駅案内</span></p>
+        <nav aria-label="公式サイトとデータ出典">
+          <a href="https://www.jr-odekake.net/railroad/eki/">駅情報・時刻表 ↗</a>
+          <a href="https://trafficinfo.westjr.co.jp/" target="_blank" rel="noopener">列車運行情報 ↗</a>
+          <a href="./data-sources.html">データと利用条件</a>
+        </nav>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
